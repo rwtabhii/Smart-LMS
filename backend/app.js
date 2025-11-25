@@ -1,0 +1,38 @@
+import dotenv from "dotenv";
+dotenv.config();
+import env from "./dotenv.js";
+import express from 'express';
+const app = express()
+import cors from "cors";
+import morgan from "morgan";
+import connectDB from './config/db.js';
+import authRoutes from './routes/authRoutes.js';
+import courseRoutes from './routes/courseRoutes.js';
+import categoryRoutes from './routes/categoryRoutes.js';
+import paymentRoutes from './routes/paymentRoutes.js';
+
+// connect to db
+connectDB();
+console.log(process.env)
+
+app.use(express.json());
+
+app.use(cors());
+
+app.use('/api/auth', authRoutes); // goes to authRoute
+app.use('/api/courses', courseRoutes); // goes to courseRoute
+app.use('/api/category', categoryRoutes); // goes to categoryRoute
+app.use('/api/payment', paymentRoutes); // payment
+
+if (process.env.NODE_ENV === 'dev') {
+    app.use(morgan('dev'));
+}
+
+app.get('/', (req, res) => {
+  res.send('Hello World!')
+})
+
+const port = process.env.PORT || 3003;
+app.listen(port, () => {
+  console.log(`Example app listening on port ${port}`)
+})
